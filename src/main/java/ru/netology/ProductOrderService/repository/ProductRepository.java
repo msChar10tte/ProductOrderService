@@ -38,46 +38,4 @@ public class ProductRepository {
             throw new RuntimeException("Не удалось прочитать SQL-скрипт: " + scriptFileName, e);
         }
     }
-
-    public void insertInitialData() {
-        String insertCustomersSql = "INSERT INTO CUSTOMERS (name, surname, age, phone_number) VALUES (:name, :surname, :age, :phone_number)";
-        String insertOrdersSql = "INSERT INTO ORDERS (date, customer_id, product_name, amount) VALUES (:date, :customer_id, :product_name, :amount)";
-
-        MapSqlParameterSource alexeyParams = new MapSqlParameterSource()
-                .addValue("name", "Alexey")
-                .addValue("surname", "Ivanov")
-                .addValue("age", 30)
-                .addValue("phone_number", "1234567890");
-        namedParameterJdbcTemplate.update(insertCustomersSql, alexeyParams);
-
-        MapSqlParameterSource ivanParams = new MapSqlParameterSource()
-                .addValue("name", "Ivan")
-                .addValue("surname", "Petrov")
-                .addValue("age", 25)
-                .addValue("phone_number", "0987654321");
-        namedParameterJdbcTemplate.update(insertCustomersSql, ivanParams);
-
-        MapSqlParameterSource alexeyOrder1Params = new MapSqlParameterSource()
-                .addValue("date", java.sql.Date.valueOf("2023-01-15"))
-                .addValue("customer_id", 1)
-                .addValue("product_name", "Laptop")
-                .addValue("amount", 1);
-        namedParameterJdbcTemplate.update(insertOrdersSql, alexeyOrder1Params);
-
-        MapSqlParameterSource alexeyOrder2Params = new MapSqlParameterSource()
-                .addValue("date", java.sql.Date.valueOf("2023-02-20"))
-                .addValue("customer_id", 1)
-                .addValue("product_name", "Mouse")
-                .addValue("amount", 2);
-        namedParameterJdbcTemplate.update(insertOrdersSql, alexeyOrder2Params);
-
-        MapSqlParameterSource ivanOrderParams = new MapSqlParameterSource()
-                .addValue("date", java.sql.Date.valueOf("2023-03-01"))
-                .addValue("customer_id", 2)
-                .addValue("product_name", "Keyboard")
-                .addValue("amount", 1);
-        namedParameterJdbcTemplate.update(insertOrdersSql, ivanOrderParams);
-
-        System.out.println("Тестовые данные успешно добавлены.");
-    }
 }
